@@ -28,7 +28,7 @@ the console files downloaded from Proxmox VE.
 
 ## Building
 
-    snapcraft
+    snapcraft pack
 
 Builds for amd64 and arm64. Publishing requires registering the
 `virt-viewer` name in the Snap Store and a store login; releases go
