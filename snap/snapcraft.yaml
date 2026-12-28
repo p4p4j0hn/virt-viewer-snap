@@ -1,6 +1,6 @@
 name: virt-viewer
 title: Remote Viewer
-base: core24
+base: core26
 version: '11.0'
 summary: Remote Viewer - SPICE and VNC console client
 description: |

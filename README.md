@@ -9,7 +9,7 @@ the console files downloaded from Proxmox VE.
 
 ## Layout
 
-- `snap/snapcraft.yaml` - core24, strict confinement, GNOME extension.
+- `snap/snapcraft.yaml` - core26, strict confinement, GNOME extension.
   The app is staged from the Ubuntu archive `virt-viewer` package,
   which pulls in spice-client-gtk, gtk-vnc, libvirt-glib and govirt.
 - `snap/gui/remote-viewer.desktop` - desktop entry registering the
