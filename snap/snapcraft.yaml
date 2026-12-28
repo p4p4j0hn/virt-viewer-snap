@@ -12,6 +12,10 @@ description: |
   This snap packages the upstream virt-viewer project, which provides
   both the remote-viewer and virt-viewer commands.
 license: GPL-2.0-or-later
+contact: https://github.com/p4p4j0hn/virt-viewer-snap/issues
+issues: https://github.com/p4p4j0hn/virt-viewer-snap/issues
+source-code: https://github.com/p4p4j0hn/virt-viewer-snap
+website: https://gitlab.com/virt-viewer/virt-viewer
 grade: stable
 confinement: strict
 platforms:
