@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=Remote Viewer
+GenericName=Virtual Machine Console
+Comment=Connect to a virtual machine console over SPICE or VNC
+Exec=remote-viewer %U
+Icon=${SNAP}/usr/share/icons/hicolor/scalable/apps/virt-viewer.svg
+Terminal=false
+Type=Application
+Categories=Network;RemoteAccess;
+MimeType=application/x-virt-viewer;x-scheme-handler/spice;x-scheme-handler/vnc;
+StartupNotify=true

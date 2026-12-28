@@ -1,0 +1,68 @@
+name: virt-viewer
+title: Remote Viewer
+base: core24
+version: '11.0'
+summary: Remote Viewer - SPICE and VNC console client
+description: |
+  Remote Viewer is a graphical console client for virtual machines,
+  speaking the SPICE and VNC protocols. It opens .vv connection files,
+  such as the console files downloaded from Proxmox VE and oVirt, and
+  connects directly to spice:// and vnc:// URIs.
+
+  This snap packages the upstream virt-viewer project, which provides
+  both the remote-viewer and virt-viewer commands.
+license: GPL-2.0-or-later
+grade: stable
+confinement: strict
+platforms:
+  amd64:
+    build-on: [amd64]
+    build-for: [amd64]
+  arm64:
+    build-on: [arm64]
+    build-for: [arm64]
+
+apps:
+  remote-viewer:
+    command: usr/bin/remote-viewer
+    extensions: [gnome]
+    plugs:
+      - network
+      - home
+      - audio-playback
+      - audio-record
+      - opengl
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - gsettings
+      - raw-usb
+  virt-viewer:
+    command: usr/bin/virt-viewer
+    extensions: [gnome]
+    plugs:
+      - network
+      - home
+      - audio-playback
+      - audio-record
+      - opengl
+      - desktop
+      - desktop-legacy
+      - wayland
+      - x11
+      - gsettings
+      - raw-usb
+      - ssh-keys
+
+parts:
+  virt-viewer:
+    plugin: nil
+    stage-packages:
+      - virt-viewer
+    override-prime: |
+      craftctl default
+      # The desktop file and icon are provided from snap/gui so the
+      # .vv MIME association and store presentation stay under our
+      # control; drop the staged copies to avoid duplicates.
+      rm -f "$CRAFT_PRIME/usr/share/applications/remote-viewer.desktop"
